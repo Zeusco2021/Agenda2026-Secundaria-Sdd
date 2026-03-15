@@ -1,0 +1,368 @@
+{
+  "info": {
+    "name": "Agenda Escolar API",
+    "description": "Colección completa de endpoints para la API de Agenda Escolar",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Autenticación",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('token', response.token);",
+                  "    pm.environment.set('user_id', response.userId);",
+                  "    pm.environment.set('user_role', response.role);",
+                  "    console.log('Token guardado:', response.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"mgonzalez\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Validar Token",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/validate",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "validate"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Notificaciones",
+      "item": [
+        {
+          "name": "Crear Notificación (Maestro)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subjectId\": \"{{subject_id}}\",\n  \"studentId\": \"{{student_id}}\",\n  \"courseId\": \"{{course_id}}\",\n  \"content\": \"Recordatorio: Examen de matemáticas el viernes\",\n  \"parentIds\": [\"{{parent_id}}\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/teachers/{{user_id}}/notifications",
+              "host": ["{{base_url}}"],
+              "path": ["teachers", "{{user_id}}", "notifications"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Notificaciones del Maestro",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/teachers/{{user_id}}/notifications",
+              "host": ["{{base_url}}"],
+              "path": ["teachers", "{{user_id}}", "notifications"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Notificaciones del Padre",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/parents/{{user_id}}/notifications",
+              "host": ["{{base_url}}"],
+              "path": ["parents", "{{user_id}}", "notifications"]
+            }
+          }
+        },
+        {
+          "name": "Confirmar Lectura (Padre)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"parentId\": \"{{user_id}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/notifications/{{notification_id}}/confirm",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", "{{notification_id}}", "confirm"]
+            }
+          }
+        },
+        {
+          "name": "Estado de Confirmación (Maestro)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications/{{notification_id}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", "{{notification_id}}", "status"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Calendario",
+      "item": [
+        {
+          "name": "Obtener Calendario Mensual",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/calendar/2026/03",
+              "host": ["{{base_url}}"],
+              "path": ["calendar", "2026", "03"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Eventos de un Día",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/calendar/days/2026-03-15",
+              "host": ["{{base_url}}"],
+              "path": ["calendar", "days", "2026-03-15"]
+            }
+          }
+        },
+        {
+          "name": "Marcar Día como Escolar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-03-20\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/calendar/school-days",
+              "host": ["{{base_url}}"],
+              "path": ["calendar", "school-days"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Académico",
+      "item": [
+        {
+          "name": "Obtener Información de Estudiante",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/students/{{student_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["students", "{{student_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Padres de Estudiante",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/students/{{student_id}}/parents",
+              "host": ["{{base_url}}"],
+              "path": ["students", "{{student_id}}", "parents"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Materias del Maestro",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/teachers/{{user_id}}/subjects",
+              "host": ["{{base_url}}"],
+              "path": ["teachers", "{{user_id}}", "subjects"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Estudiantes del Maestro",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/teachers/{{user_id}}/students",
+              "host": ["{{base_url}}"],
+              "path": ["teachers", "{{user_id}}", "students"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Información de Materia",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/subjects/{{subject_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["subjects", "{{subject_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Información de Curso",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/courses/{{course_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["courses", "{{course_id}}"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000/api"
+    }
+  ]
+}

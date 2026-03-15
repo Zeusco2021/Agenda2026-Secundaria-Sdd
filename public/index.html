@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Escolar - Padres y Maestros</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="container">
+                <div class="card">
+                    <h1>📚 Agenda Escolar</h1>
+                    <p class="subtitle">Sistema de comunicación entre padres y maestros</p>
+                    
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="username">Usuario</label>
+                            <input type="text" id="username" required placeholder="Ingrese su usuario">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Contraseña</label>
+                            <input type="password" id="password" required placeholder="Ingrese su contraseña">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Iniciar Sesión</button>
+                    </form>
+                    
+                    <div id="login-error" class="error-message"></div>
+                    
+                    <div class="demo-credentials">
+                        <p><strong>Usuarios de prueba:</strong></p>
+                        <p>Maestros: mgonzalez, cramirez, amartinez</p>
+                        <p>Padres: jperez, lperez, mgarcia</p>
+                        <p>Contraseña: password123</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboard-screen" class="screen">
+            <nav class="navbar">
+                <div class="nav-content">
+                    <h2>📚 Agenda Escolar</h2>
+                    <div class="nav-right">
+                        <span id="user-info"></span>
+                        <button id="logout-btn" class="btn btn-secondary">Cerrar Sesión</button>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="container">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="notifications">Notificaciones</button>
+                    <button class="tab-btn" data-tab="calendar">Calendario</button>
+                    <button class="tab-btn" data-tab="students">Estudiantes</button>
+                </div>
+
+                <!-- Notifications Tab -->
+                <div id="notifications-tab" class="tab-content active">
+                    <div class="card">
+                        <h3>📢 Notificaciones</h3>
+                        <button id="create-notification-btn" class="btn btn-primary" style="display: none;">
+                            Crear Notificación
+                        </button>
+                        <div id="notifications-list" class="list"></div>
+                    </div>
+                </div>
+
+                <!-- Calendar Tab -->
+                <div id="calendar-tab" class="tab-content">
+                    <div class="card">
+                        <h3>📅 Calendario Escolar</h3>
+                        <div id="calendar-list" class="list"></div>
+                    </div>
+                </div>
+
+                <!-- Students Tab -->
+                <div id="students-tab" class="tab-content">
+                    <div class="card">
+                        <h3>👨‍🎓 Estudiantes</h3>
+                        <div id="students-list" class="list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
